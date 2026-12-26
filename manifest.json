@@ -1,1 +1,156 @@
-PLACEHOLDER
+{
+  "manifest_version": 3,
+  "name": "Bayview Racers",
+  "version": "1.0.6",
+  "description": "Live race timing, a customizable HUD, local telemetry and optional time sharing with run analysis on Bayview Racers.",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://nfsu2.xyz/*"
+      ],
+      "js": [
+        "browser-compat.js",
+        "lifecycle.js",
+        "join-input.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://nfsu2.xyz/*"
+      ],
+      "js": [
+        "browser-compat.js",
+        "feed-schema.js",
+        "week.js",
+        "race-context.js",
+        "speed-units.js",
+        "timing-engine.js",
+        "mini-analysis.js",
+        "crash-analysis.js",
+        "shared-analysis.js",
+        "launch-analysis.js",
+        "launch-view.js",
+        "hud-grid.js",
+        "grid-offer.js",
+        "popup-layout.js",
+        "run-analysis-view.js",
+        "post-run.js",
+        "gear-assist.js",
+        "car-telemetry.js",
+        "hud-extra.js",
+        "visual-hud.js",
+        "minimap-geometry.js",
+        "minimap-hud.js",
+        "backup.js",
+        "hud-presets.js",
+        "diagnostics.js",
+        "race-start-dom.js",
+        "route-classify.js",
+        "highway-core.js",
+        "highway-dom.js",
+        "online-rival.js",
+        "highway-race.js",
+        "hud-performance.js",
+        "racing-line.js",
+        "racing-line-paint.js",
+        "brake-bar.js",
+        "racing-line-view.js",
+        "recorder.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://bvracers.xyz/*"
+      ],
+      "js": [
+        "browser-compat.js",
+        "bvr-bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "background": {
+    "scripts": [
+      "browser-compat.js",
+      "week.js",
+      "race-context.js",
+      "integrity.js",
+      "feed-schema.js",
+      "timing-engine.js",
+      "retention.js",
+      "route-classify.js",
+      "highway-core.js",
+      "racing-line.js",
+      "run-db.js",
+      "launch-analysis.js",
+      "car-telemetry.js",
+      "release-policy.js",
+      "pairing.js",
+      "result-sharing.js",
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    },
+    "default_title": "Open Bayview Racers Database"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "hud-editor.html",
+        "hud-editor.css",
+        "hud-editor.js",
+        "hud-options.js",
+        "hud-tutorial-analysis.html",
+        "hud-tutorial-data.js",
+        "hud-tutorial-post.js",
+        "hud-tutorial-launch.js",
+        "timing-engine.js",
+        "mini-analysis.js",
+        "crash-analysis.js",
+        "shared-analysis.js",
+        "launch-analysis.js",
+        "visual-hud.js",
+        "minimap-geometry.js",
+        "minimap-hud.js",
+        "car-telemetry.js",
+        "hud-extra.js"
+      ],
+      "matches": [
+        "https://nfsu2.xyz/*"
+      ]
+    }
+  ],
+  "options_ui": {
+    "page": "database.html",
+    "open_in_tab": true
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "bayview-racers@zeezala",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}
